@@ -1,10 +1,10 @@
 Component_or_Mode,c,Med_ms,p95_ms,p99_ms,Req_s
-Local In-Process PEP,1,0.016,0.018,0.041,60731.2
-PEP + SQLite WAL State Store,1,1.81,2.491,3.77,531.5
-PEP + Append-Only Audit Sink,1,0.037,0.092,0.221,20012.2
-Saga Checkpoint Serialization,1,0.006,0.01,0.079,111569.8
-Network Transport (HTTP Loopback),1,15.913,18.231,19.296,74.7
-PEP + HTTP OData Mock (c=1),1,15.921,18.221,18.694,72.9
-PEP + HTTP OData Mock (c=4),4,2.267,7.208,12.713,1263.2
-PEP + HTTP OData Mock (c=8),8,3.553,7.237,520.414,222.4
-PEP + HTTP OData Mock (c=16),16,3.886,521.379,1028.718,112.0
+Local In-Process PEP,1,0.043,0.108,0.21,16121.1
+PEP + SQLite WAL State Store,1,2.274,2.991,3.594,431.8
+PEP + Append-Only Audit Sink,1,0.151,0.225,0.255,6282.5
+Saga Checkpoint Serialization,1,0.029,0.056,0.189,24806.8
+Network Transport (HTTP Loopback),1,15.068,28.138,28.876,74.6
+PEP + HTTP OData Mock (c=1),1,3.232,26.538,27.826,142.9
+PEP + HTTP OData Mock (c=4),4,6.964,12.921,20.72,530.6
+PEP + HTTP OData Mock (c=8),8,7.138,21.279,507.649,222.8
+PEP + HTTP OData Mock (c=16),16,6.605,522.327,526.737,217.6

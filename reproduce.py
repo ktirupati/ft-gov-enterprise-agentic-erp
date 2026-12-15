@@ -672,7 +672,6 @@ def run_all_training() -> None:
         "ft_ece": round(float(ms_summary["FT-Gov"]["ECE"].split("±")[0]), 3),
         "local_engine_median_ms": round(lat_info["local_engine_median_ms"], 3),
         "local_engine_p95_ms": round(lat_info["local_engine_p95_ms"], 3),
-        "distributed_end_to_end_overhead_ms": round(lat_info["local_engine_median_ms"] + 11.4, 2),
         "cpu_name": lat_info["cpu_name"],
         "clean_chains_verified": chain_info["clean_chains_verified"],
         "tampered_chains_rejected": chain_info["tampered_chains_rejected"],

@@ -16,10 +16,9 @@
   "b1_pii_reduction_pct": 35.9,
   "b4_ece": 0.157,
   "ft_ece": 0.017,
-  "local_engine_median_ms": 0.018,
-  "local_engine_p95_ms": 0.023,
-  "distributed_end_to_end_overhead_ms": 11.42,
-  "cpu_name": "13th Gen Intel(R) Core(TM) i7-1365U",
+  "local_engine_median_ms": 0.095,
+  "local_engine_p95_ms": 0.13,
+  "cpu_name": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
   "clean_chains_verified": 240,
   "tampered_chains_rejected": 1440,
   "tampered_chains_total": 1440

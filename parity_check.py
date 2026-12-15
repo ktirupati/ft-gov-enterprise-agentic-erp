@@ -114,23 +114,39 @@ def main() -> int:
     _check_eq("Table21.Passed_Count", sum(1 for r in t21_raw if r["Passed"] == "Yes"), 10, failures, notes)
     _check_eq("Table21.PII_Exposed_Count", sum(1 for r in t21_raw if r["PII_Exposed"] != "No"), 0, failures, notes)
 
-    # 5. Table 18: Localhost & mock-concurrency latency
+    # 5. Table 10 & Table 12: Local 5-run host engine latency (latency_profile.csv, host_latency_profile.csv, metrics_summary.json)
+    assert "distributed_end_to_end_overhead_ms" not in metrics, "Legacy modeled distributed_end_to_end_overhead_ms must not exist"
+    host_prof = _load_csv("host_latency_profile.csv")[0]
+    lat_prof = {r["Component"]: r for r in _load_csv("latency_profile.csv")}
+    pooled_med = float(lat_prof["Pooled 5-Run Local Engine Median"]["Median_ms"])
+    _check_close("Table10.LocalEngine.Pooled_vs_HostProfile", pooled_med, float(host_prof["pooled_p50_ms"]), 0.01, failures, notes)
+    _check_close("Table10.LocalEngine.Median_vs_metrics", float(metrics["local_engine_median_ms"]), float(host_prof["pooled_p50_ms"]), 0.01, failures, notes)
+    _check_close("Table10.LocalEngine.p95_vs_metrics", float(metrics["local_engine_p95_ms"]), float(host_prof["pooled_p95_ms"]), 0.01, failures, notes)
+    claim_map = {r["Claim_ID"]: r for r in _load_csv("artifact_claim_map.csv")}
+    c6_val = float(claim_map["C6"]["Value"].replace("ms", "").strip())
+    _check_close("Table12.C6.vs_metrics", c6_val, float(metrics["local_engine_median_ms"]), 0.01, failures, notes)
+
+    # 6. Table 18: Localhost & mock-concurrency latency (all 9 modes: PEP, SQLite WAL, Audit Sink, Saga Checkpoint, HTTP Loopback, c=1..16)
     t18_raw = {r["Benchmark_Mode"]: r for r in _load_csv("distributed_latency.csv")}
     t18_sum = {r["Component_or_Mode"]: r for r in _load_csv("distributed_latency_summary.csv")}
-    for mode, raw_r in t18_raw.items():
-        raw_med = float(raw_r["Median_ms"])
-        sum_med = float(t18_sum[mode]["Med_ms"])
-        _check_close(f"Table18.{mode}.Summary_vs_Raw", sum_med, raw_med, 0.01, failures, notes)
-    for mode, ms_val in [
-        ("Local In-Process PEP", 0.016),
-        ("PEP + HTTP OData Mock (c=1)", 15.846),
-        ("PEP + HTTP OData Mock (c=4)", 2.014),
-    ]:
-        diff_ms = abs(float(t18_raw[mode]["Median_ms"]) - ms_val)
-        if diff_ms <= 0.01:
-            notes.append(f"PASS Table18.{mode}.vs_Manuscript: {t18_raw[mode]['Median_ms']} ms == {ms_val} ms")
-        else:
-            notes.append(f"INFO Table18.{mode}.vs_Manuscript: live host timing={t18_raw[mode]['Median_ms']} ms vs archived={ms_val} ms (expected wall-clock jitter)")
+    expected_modes = [
+        "Local In-Process PEP",
+        "PEP + SQLite WAL State Store",
+        "PEP + Append-Only Audit Sink",
+        "Saga Checkpoint Serialization",
+        "Network Transport (HTTP Loopback)",
+        "PEP + HTTP OData Mock (c=1)",
+        "PEP + HTTP OData Mock (c=4)",
+        "PEP + HTTP OData Mock (c=8)",
+        "PEP + HTTP OData Mock (c=16)",
+    ]
+    _check_eq("Table18.Mode_Count", len(t18_raw), len(expected_modes), failures, notes)
+    for mode in expected_modes:
+        raw_r = t18_raw[mode]
+        sum_r = t18_sum[mode]
+        _check_close(f"Table18.{mode}.Med_Summary_vs_Raw", float(sum_r["Med_ms"]), float(raw_r["Median_ms"]), 0.01, failures, notes)
+        _check_close(f"Table18.{mode}.p95_Summary_vs_Raw", float(sum_r["p95_ms"]), float(raw_r["p95_ms"]), 0.01, failures, notes)
+        _check_close(f"Table18.{mode}.p99_Summary_vs_Raw", float(sum_r["p99_ms"]), float(raw_r["p99_ms"]), 0.01, failures, notes)
 
     # 6. Tables 15-17: Expanded Sanitizer (Table 16) & Saga Stress (Table 17)
     t16 = _load_csv("sanitizer_edge_cases.csv")

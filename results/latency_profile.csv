@@ -1,6 +1,6 @@
 Component,Median_ms,Share_Pct
-Fail-Closed PEP + SoD Invariant Check,0.0004,2.4
-PII Redaction + SHA-256 Commitment,0.0023,13.8
-Write-Ahead Hash-Chain Append + HMAC,0.0140,83.8
-Itemized Component Sum,0.0167,100.0
-Pooled 5-Run Local Engine Median,0.0185,-
+Fail-Closed PEP + SoD Invariant Check,0.0022,2.5
+PII Redaction + SHA-256 Commitment,0.0129,14.7
+Write-Ahead Hash-Chain Append + HMAC,0.0725,82.8
+Itemized Component Sum,0.0876,100.0
+Pooled 5-Run Local Engine Median,0.0947,-

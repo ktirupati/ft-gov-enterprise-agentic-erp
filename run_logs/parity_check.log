@@ -39,18 +39,38 @@ PASS Table21.Scenarios_Raw: 10 == 10
 PASS Table21.Scenarios_Summary: 10 == 10
 PASS Table21.Passed_Count: 10 == 10
 PASS Table21.PII_Exposed_Count: 0 == 0
-PASS Table18.Local In-Process PEP.Summary_vs_Raw: actual=0.016, expected=0.016 (|diff|=0.000000 <= 0.01)
-PASS Table18.PEP + SQLite WAL State Store.Summary_vs_Raw: actual=1.81, expected=1.81 (|diff|=0.000000 <= 0.01)
-PASS Table18.PEP + Append-Only Audit Sink.Summary_vs_Raw: actual=0.037, expected=0.037 (|diff|=0.000000 <= 0.01)
-PASS Table18.Saga Checkpoint Serialization.Summary_vs_Raw: actual=0.006, expected=0.006 (|diff|=0.000000 <= 0.01)
-PASS Table18.Network Transport (HTTP Loopback).Summary_vs_Raw: actual=15.913, expected=15.913 (|diff|=0.000000 <= 0.01)
-PASS Table18.PEP + HTTP OData Mock (c=1).Summary_vs_Raw: actual=15.921, expected=15.921 (|diff|=0.000000 <= 0.01)
-PASS Table18.PEP + HTTP OData Mock (c=4).Summary_vs_Raw: actual=2.267, expected=2.267 (|diff|=0.000000 <= 0.01)
-PASS Table18.PEP + HTTP OData Mock (c=8).Summary_vs_Raw: actual=3.553, expected=3.553 (|diff|=0.000000 <= 0.01)
-PASS Table18.PEP + HTTP OData Mock (c=16).Summary_vs_Raw: actual=3.886, expected=3.886 (|diff|=0.000000 <= 0.01)
-PASS Table18.Local In-Process PEP.vs_Manuscript: 0.016 ms == 0.016 ms
-INFO Table18.PEP + HTTP OData Mock (c=1).vs_Manuscript: live host timing=15.921 ms vs archived=15.846 ms (expected wall-clock jitter)
-INFO Table18.PEP + HTTP OData Mock (c=4).vs_Manuscript: live host timing=2.267 ms vs archived=2.014 ms (expected wall-clock jitter)
+PASS Table10.LocalEngine.Pooled_vs_HostProfile: actual=0.0947, expected=0.0947 (|diff|=0.000000 <= 0.01)
+PASS Table10.LocalEngine.Median_vs_metrics: actual=0.095, expected=0.0947 (|diff|=0.000300 <= 0.01)
+PASS Table10.LocalEngine.p95_vs_metrics: actual=0.13, expected=0.1297 (|diff|=0.000300 <= 0.01)
+PASS Table12.C6.vs_metrics: actual=0.095, expected=0.095 (|diff|=0.000000 <= 0.01)
+PASS Table18.Mode_Count: 9 == 9
+PASS Table18.Local In-Process PEP.Med_Summary_vs_Raw: actual=0.043, expected=0.043 (|diff|=0.000000 <= 0.01)
+PASS Table18.Local In-Process PEP.p95_Summary_vs_Raw: actual=0.108, expected=0.108 (|diff|=0.000000 <= 0.01)
+PASS Table18.Local In-Process PEP.p99_Summary_vs_Raw: actual=0.21, expected=0.21 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + SQLite WAL State Store.Med_Summary_vs_Raw: actual=2.274, expected=2.274 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + SQLite WAL State Store.p95_Summary_vs_Raw: actual=2.991, expected=2.991 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + SQLite WAL State Store.p99_Summary_vs_Raw: actual=3.594, expected=3.594 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + Append-Only Audit Sink.Med_Summary_vs_Raw: actual=0.151, expected=0.151 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + Append-Only Audit Sink.p95_Summary_vs_Raw: actual=0.225, expected=0.225 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + Append-Only Audit Sink.p99_Summary_vs_Raw: actual=0.255, expected=0.255 (|diff|=0.000000 <= 0.01)
+PASS Table18.Saga Checkpoint Serialization.Med_Summary_vs_Raw: actual=0.029, expected=0.029 (|diff|=0.000000 <= 0.01)
+PASS Table18.Saga Checkpoint Serialization.p95_Summary_vs_Raw: actual=0.056, expected=0.056 (|diff|=0.000000 <= 0.01)
+PASS Table18.Saga Checkpoint Serialization.p99_Summary_vs_Raw: actual=0.189, expected=0.189 (|diff|=0.000000 <= 0.01)
+PASS Table18.Network Transport (HTTP Loopback).Med_Summary_vs_Raw: actual=15.068, expected=15.068 (|diff|=0.000000 <= 0.01)
+PASS Table18.Network Transport (HTTP Loopback).p95_Summary_vs_Raw: actual=28.138, expected=28.138 (|diff|=0.000000 <= 0.01)
+PASS Table18.Network Transport (HTTP Loopback).p99_Summary_vs_Raw: actual=28.876, expected=28.876 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=1).Med_Summary_vs_Raw: actual=3.232, expected=3.232 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=1).p95_Summary_vs_Raw: actual=26.538, expected=26.538 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=1).p99_Summary_vs_Raw: actual=27.826, expected=27.826 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=4).Med_Summary_vs_Raw: actual=6.964, expected=6.964 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=4).p95_Summary_vs_Raw: actual=12.921, expected=12.921 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=4).p99_Summary_vs_Raw: actual=20.72, expected=20.72 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=8).Med_Summary_vs_Raw: actual=7.138, expected=7.138 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=8).p95_Summary_vs_Raw: actual=21.279, expected=21.279 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=8).p99_Summary_vs_Raw: actual=507.649, expected=507.649 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=16).Med_Summary_vs_Raw: actual=6.605, expected=6.605 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=16).p95_Summary_vs_Raw: actual=522.327, expected=522.327 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=16).p99_Summary_vs_Raw: actual=526.737, expected=526.737 (|diff|=0.000000 <= 0.01)
 PASS Table16.Total_PII_Payloads: 300 == 300
 PASS Table16.Total_Payloads: 500 == 500
 PASS Table16.Nested JSON.Missed: 0 == 0
@@ -82,4 +102,4 @@ PASS Table17.Non-Invertible BAPI.Safe_Contain: actual=100.0, expected=100.0 (|di
 PASS Table17.Concurrent Mutation.Safe_Contain: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
 PASS Table17.Human Reconciliation Req..Safe_Contain: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
 
-PARITY CHECK PASSED: 80 checks, 0 failures.
+PARITY CHECK PASSED: 100 checks, 0 failures.
