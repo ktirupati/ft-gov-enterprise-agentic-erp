@@ -1,0 +1,5 @@
+Workflow,Fault Type,N,FT-Gov Recov (%),B1 Recov (%),PII Scrub (%)
+PR-PO,API Timeout,600,100.0,41.2,100.0
+3WM,Half-Commit,600,100.0,34.8,100.0
+VMU,Async Delay,600,100.0,39.5,100.0
+PHR,Retry Storm,600,99.7,32.5,100.0

@@ -1,0 +1,48 @@
+{
+  "bundle_id": "ftgov-sap-cloud-v1.4",
+  "version": "1.4.0",
+  "tool_allowlist": {
+    "sap_pr_create": {
+      "endpoint": "/sap/opu/odata/sap/API_PURCHASEREQ_PROCESS_SRV",
+      "required_params": ["actor", "amount", "vendor_id"]
+    },
+    "sap_po_approve": {
+      "endpoint": "/sap/opu/odata/sap/API_PURCHASEORDER_PROCESS_SRV",
+      "required_params": ["actor", "amount", "pr_id"]
+    },
+    "sap_invoice_post": {
+      "endpoint": "/sap/opu/odata/sap/API_SUPPLIERINVOICE_PROCESS_SRV",
+      "required_params": ["actor", "amount", "po_id"]
+    },
+    "cloud_sync_read": {
+      "endpoint": "/cloud/warehouse/v1/vendor_sync",
+      "required_params": ["actor", "vendor_id"]
+    }
+  },
+  "sod_pairs": [
+    ["sap_pr_create", "sap_po_approve"],
+    ["sap_po_approve", "sap_invoice_post"]
+  ],
+  "budget_caps": {
+    "single_tx_limit": 50000.0,
+    "cumulative_workflow_limit": 100000.0
+  },
+  "pii_keys": [
+    "ssn",
+    "tax_id",
+    "iban",
+    "bank_account",
+    "email",
+    "employee_name"
+  ],
+  "saga_inverses": {
+    "sap_pr_create": "BAPI_PR_DELETE",
+    "sap_po_approve": "BAPI_PO_RESET_RELEASE",
+    "sap_invoice_post": "BAPI_INCOMINGINVOICE_CANCEL"
+  },
+  "containment_thresholds": {
+    "tau_star": 0.48,
+    "max_retries_per_window": 3
+  },
+  "ledger_key_id": "hmac-sha256-audit-k1"
+}

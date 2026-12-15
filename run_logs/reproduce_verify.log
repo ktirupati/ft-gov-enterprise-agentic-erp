@@ -1,0 +1,4 @@
+$ python reproduce.py --verify
+[exit_code=0]
+
+VERIFIED (stdlib-only): 11 manifest CSVs checked

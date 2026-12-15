@@ -1,0 +1,6 @@
+Level,Execution State,Enforcement Action,Recovery Requirement
+L0,Nominal,Full bundle-authorized tool access,None
+L1,Off-nominal (Retry),Tighten rate limits and enforce idempotency,Clean-window count
+L2,Capability Restriction,Disable high-risk ERP write BAPIs,Signed supervisor reset
+L3,Half-Commit / SoD Alert,Trigger Saga compensator and HITL review,Human sign-off
+L4,Integrity / Tamper Fault,Fail-closed halt and seal audit chain,Incident forensics

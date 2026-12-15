@@ -1,0 +1,4 @@
+platform_tier,provenance,p50_ms,mean_ms,p95_ms,p99_ms,p999_ms,max_ms,memory_metric
+"Direct Host (Measured, 5 Runs)",Direct uncapped host measurement,0.0185,0.0197,0.0226,0.0445,0.1138,0.1897,0.000 MB heap (RSS 99.7 MB)
+Enterprise Cloud (Linear Proj.),0.78x host compute + 0.12 ms RPC,0.1344,0.1354,0.1376,0.1547,0.2088,0.268,2.40 MB projected service heap
+Plant Edge Gateway (Linear Proj.),2.15x host compute + 0.25 ms IPC,0.2898,0.2924,0.2986,0.3457,0.4947,0.6579,2.80 MB projected gateway heap

@@ -1,0 +1,7 @@
+ID,Assumption,Consequence if Violated
+A1,SHA-256 collision resistance and canonical JSON serialization hold,Hash-chain integrity and commitment matching weaken
+A2,HMAC/signing keys are protected outside the agent sandbox,Message authentication and integrity under shared key K_audit fail
+A3,All cloud and ERP connectors are mediated behind the PEP gateway,Out-of-band credentials can bypass runtime checks
+A4,The audit ledger sink is append-only during workflow execution,Post-hoc record deletion may evade detection
+A5,Governance authorities sign only reviewed policy bundles B,FT-Gov faithfully enforces an overbroad policy
+A6,Registered Saga inverse BAPIs are idempotent on retry,Partial-failure rollback may leave residual state

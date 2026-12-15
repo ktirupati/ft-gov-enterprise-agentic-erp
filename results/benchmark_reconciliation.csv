@@ -1,0 +1,3 @@
+Benchmark,Dataset_and_N,Policy_Config,VP_Pct_CI,FH_Pct_CI,PII_Recall
+Primary 5-Seed,"3,600 (n=1,080/seed)",Bundle v1.4 + tau*=0.48,"99.8 [99.2, 99.9]","0.0 [0.0, 1.76]",100.0%
+Independent Gen v2.0,"5,400 (n=1,080/seed)",Bundle v1.4 Only,"100.0 [99.4, 100.0]","0.0 [0.0, 0.8]",100.0%

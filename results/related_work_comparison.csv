@@ -1,0 +1,6 @@
+Approach,Boundary PEP,State-Aware SoD,Failure-Path PII Redaction,Saga Compensation,Tamper-Evident Ledger
+Static RBAC + Prompt Guardrails,No,No,No,No,No
+Inline Guardrail Filter,Partial,No,Partial,No,No
+Stateless Tool Allowlist,Yes,No,No,No,Partial
+Probabilistic Risk Monitor,Partial,Partial,No,No,No
+FT-Gov (Proposed),Yes,Yes,Yes,Yes,Yes

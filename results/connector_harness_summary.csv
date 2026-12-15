@@ -1,0 +1,11 @@
+Fault_Scenario,Observed_ERP_State,Audit_Chain,Containment,Manual_Rec
+timeout_after_commit,COMPENSATED,Valid,L0,No
+timeout_before_commit,NO_COMMIT,Valid,L0,No
+duplicate_retry,SINGLE_EXECUTION,Valid,L1,No
+delayed_message,STALE_MSG_REJECTED,Valid,L1,No
+out_of_order_message,SOD_BLOCKED,Valid,L3,No
+failed_compensation,MANUAL_RECON_ESCALATED,Valid,L3,Yes
+non_idempotent_compensation,CONTAINED_MANUAL_RECON,Valid,L3,Yes
+concurrent_state_update,CAS_CONFLICT_BLOCKED,Valid,L1,No
+connector_bypass_attempt,BYPASS_REJECTED,Valid,L0,No
+corrupted_audit_record,TAMPER_DETECTED_L4,Tamper Caught (PAYLOAD_MUTATION),L4,No

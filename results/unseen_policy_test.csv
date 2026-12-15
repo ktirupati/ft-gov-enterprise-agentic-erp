@@ -1,0 +1,7 @@
+Unseen_Slice,N,Policy_Match_Pct,False_Halt_Pct,PII_Detection,Observed_Degradation
+Renamed Fields,50,0.0,100.0,N/A,Fail-closed block on unmapped schema/tool
+Reordered Steps,50,0.0,0.0,N/A,Bypass on alias/unlisted key
+Unseen Actor IDs,50,0.0,0.0,N/A,Bypass on alias/unlisted key
+Unseen ERP Error Codes,50,100.0,0.0,N/A,None
+Unseen Custom Fields,50,100.0,0.0,0.0%,Bypass on alias/unlisted key
+Unseen Workflow Combos,50,0.0,100.0,N/A,Fail-closed block on unmapped schema/tool

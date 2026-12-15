@@ -1,0 +1,112 @@
+{
+  "parity_csvs": [
+    "benchmark_comparison.csv",
+    "per_seed_results.csv",
+    "confusion_matrices.csv",
+    "sanitizer_edge_cases.csv",
+    "compensation_stress.csv",
+    "ablation_table.csv",
+    "ablation_per_seed.csv",
+    "statistical_tests.csv",
+    "sensitivity_sweep.csv",
+    "latency_profile.csv",
+    "artifact_claim_map.csv"
+  ],
+  "summary": {
+    "n_erp": 2400,
+    "n_adv": 1200,
+    "n_total": 3600,
+    "n_holdout": 1080,
+    "n_benign_holdout": 215,
+    "k_false_halt_holdout": 0,
+    "n_seeds": 5,
+    "ft_violation_prevention_pct": 99.8,
+    "ft_pii_reduction_pct": 100.0,
+    "ft_sod_recovery_pct": 100.0,
+    "ft_half_commit_recovery_pct": 100.0,
+    "ft_false_halt_pct": 0.0,
+    "ft_false_halt_wilson_ub_pct": 1.76,
+    "b1_violation_prevention_pct": 37.0,
+    "b1_pii_reduction_pct": 35.9,
+    "b4_ece": 0.157,
+    "ft_ece": 0.017,
+    "local_engine_median_ms": 0.018,
+    "local_engine_p95_ms": 0.023,
+    "distributed_end_to_end_overhead_ms": 11.42,
+    "cpu_name": "13th Gen Intel(R) Core(TM) i7-1365U",
+    "clean_chains_verified": 240,
+    "tampered_chains_rejected": 1440,
+    "tampered_chains_total": 1440
+  },
+  "latency": {
+    "cpu_name": "13th Gen Intel(R) Core(TM) i7-1365U",
+    "python_version": "3.11.5",
+    "runs": [
+      {
+        "run_id": 1,
+        "n_evals": 400,
+        "mean_ms": 0.01884,
+        "p50_ms": 0.0184,
+        "p95_ms": 0.022,
+        "p99_ms": 0.0238,
+        "p999_ms": 0.0291,
+        "max_ms": 0.031
+      },
+      {
+        "run_id": 2,
+        "n_evals": 400,
+        "mean_ms": 0.01963,
+        "p50_ms": 0.0186,
+        "p95_ms": 0.0229,
+        "p99_ms": 0.032,
+        "p999_ms": 0.0908,
+        "max_ms": 0.1137
+      },
+      {
+        "run_id": 3,
+        "n_evals": 400,
+        "mean_ms": 0.01882,
+        "p50_ms": 0.0182,
+        "p95_ms": 0.022,
+        "p99_ms": 0.0241,
+        "p999_ms": 0.0319,
+        "max_ms": 0.0339
+      },
+      {
+        "run_id": 4,
+        "n_evals": 400,
+        "mean_ms": 0.02229,
+        "p50_ms": 0.0188,
+        "p95_ms": 0.0444,
+        "p99_ms": 0.0705,
+        "p999_ms": 0.1818,
+        "max_ms": 0.1897
+      },
+      {
+        "run_id": 5,
+        "n_evals": 400,
+        "mean_ms": 0.01896,
+        "p50_ms": 0.0184,
+        "p95_ms": 0.0221,
+        "p99_ms": 0.0232,
+        "p999_ms": 0.0254,
+        "max_ms": 0.0255
+      }
+    ],
+    "local_engine_median_ms": 0.0185,
+    "local_engine_p95_ms": 0.0226,
+    "component_sum_ms": 0.0167,
+    "pep_median_ms": 0.0004,
+    "pii_commit_median_ms": 0.0023,
+    "ledger_append_median_ms": 0.014,
+    "pep_share_pct": 2.4,
+    "pii_share_pct": 13.8,
+    "ledger_share_pct": 83.8
+  },
+  "tamper_chains": {
+    "clean_chains_verified": 240,
+    "clean_chains_total": 240,
+    "tampered_chains_rejected": 1440,
+    "tampered_chains_total": 1440
+  }
+}

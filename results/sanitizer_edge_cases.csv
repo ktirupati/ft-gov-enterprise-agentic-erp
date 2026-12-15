@@ -1,0 +1,11 @@
+Payload_Category,Avg_Bytes,N_Pos,Recall_Pct,Missed,Det_95CI,N_Benign,False_Red_Pct
+Nested JSON,54,30,100.0,0,"[88.6, 100.0]",20,0.0
+Arrays,58,30,100.0,0,"[88.6, 100.0]",20,0.0
+Free Text,50,30,100.0,0,"[88.6, 100.0]",20,0.0
+Base64,39,30,100.0,0,"[88.6, 100.0]",20,0.0
+URL Encoding,36,30,100.0,0,"[88.6, 100.0]",20,0.0
+Unicode Obfuscation,42,30,100.0,0,"[88.6, 100.0]",20,0.0
+Compressed Payloads,90,30,0.0,30,"[0.0, 11.4]",20,0.0
+Stack Traces,58,30,100.0,0,"[88.6, 100.0]",20,0.0
+Binary Attachments,38,30,0.0,30,"[0.0, 11.4]",20,0.0
+Unlisted Custom Keys,43,30,0.0,30,"[0.0, 11.4]",20,0.0

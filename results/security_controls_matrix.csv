@@ -1,0 +1,6 @@
+Attack Vector,FT-Gov Control,Residual Risk,Audit Signal
+Prompt Injection,Signed bundle allowlist + schema gate,Overbroad bundle B,REJECTION event
+Tool TOCTOU,Pinned tool hash + state version v_w,Unmediated token,STATE_CONFLICT
+Retry Storm DoS,Idempotency key + L1 rate cap,Transient latency,L1 transition log
+Exception PII Leak,Pre-log PII scrub + SHA-256 commit,Unlisted custom field,Sanitized trace
+Async SoD Bypass,Persistent A_create(w) + Eq. (1),Cross-tenant alias,SOD_VIOLATION

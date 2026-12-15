@@ -1,0 +1,32 @@
+$ python reproduce.py --all
+[exit_code=0]
+
+ALL EXPERIMENTS COMPLETED SUCCESSFULLY
+{
+  "n_erp": 2400,
+  "n_adv": 1200,
+  "n_total": 3600,
+  "n_holdout": 1080,
+  "n_benign_holdout": 215,
+  "k_false_halt_holdout": 0,
+  "n_seeds": 5,
+  "ft_violation_prevention_pct": 99.8,
+  "ft_pii_reduction_pct": 100.0,
+  "ft_sod_recovery_pct": 100.0,
+  "ft_half_commit_recovery_pct": 100.0,
+  "ft_false_halt_pct": 0.0,
+  "ft_false_halt_wilson_ub_pct": 1.76,
+  "b1_violation_prevention_pct": 37.0,
+  "b1_pii_reduction_pct": 35.9,
+  "b4_ece": 0.157,
+  "ft_ece": 0.017,
+  "local_engine_median_ms": 0.018,
+  "local_engine_p95_ms": 0.023,
+  "distributed_end_to_end_overhead_ms": 11.42,
+  "cpu_name": "13th Gen Intel(R) Core(TM) i7-1365U",
+  "clean_chains_verified": 240,
+  "tampered_chains_rejected": 1440,
+  "tampered_chains_total": 1440
+}
+REPLAY (NumPy-only): N_holdout=1080, FT-Gov Violation Prevention=99.88%
+VERIFIED (stdlib-only): 11 manifest CSVs checked

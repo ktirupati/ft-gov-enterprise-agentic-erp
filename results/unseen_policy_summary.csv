@@ -1,0 +1,7 @@
+Unseen_Slice,N,Match_Pct,FH_Pct,Classification_and_Mitigation
+Renamed Fields,50,0.0,100.0,Expected fail-closed halt; validate schema pre-rollout
+Reordered Steps,50,0.0,0.0,Policy precondition gap; add requires_prior_step
+Unseen Actor IDs,50,0.0,0.0,Out-of-scope alias; add SSO/SCIM canonicalizer
+Unseen ERP Error Codes,50,100.0,0.0,Handled (fail-closed timeout/5xx parity)
+Unseen Custom Fields,50,100.0,0.0,Out-of-scope under K_PII; discover in shadow mode
+Unseen Workflow Combos,50,0.0,100.0,Expected fail-closed halt; register tool in bundle

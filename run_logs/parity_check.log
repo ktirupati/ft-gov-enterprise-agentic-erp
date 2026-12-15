@@ -1,0 +1,85 @@
+$ python parity_check.py
+[exit_code=0]
+
+PASS (rounding) Table4.FT_Gov.VP_vs_metrics: actual=99.771, expected=99.8 (metrics_summary.json rounds 99.771% to 1 decimal (99.8%))
+PASS Table4.FT_Gov.PII: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table4.FT_Gov.SoD: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table4.FT_Gov.HC: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table4.FT_Gov.FH_5seed_mean: actual=0.27, expected=0.27 (|diff|=0.000000 <= 0.001)
+PASS Table4.FT_Gov.ECE: actual=0.017, expected=0.017 (|diff|=0.000000 <= 0.001)
+PASS Table4.N_holdout: 1080 == 1080
+PASS Table4.N_benign_holdout: 215 == 215
+PASS Table4.K_false_halt_holdout: 0 == 0
+PASS Table19.Independent.N_total: 5400 == 5400
+PASS Table19.Independent.FN: 0 == 0
+PASS Table19.Independent.FP: 0 == 0
+PASS Table19.Independent.VP: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table19.Independent.FH: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Total_N: 300 == 300
+PASS Table20.Raw_Total_N: 300 == 300
+PASS Table20.Renamed Fields.N: 50 == 50
+PASS Table20.Renamed Fields.Match_Pct: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Renamed Fields.FH_Pct: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Reordered Steps.N: 50 == 50
+PASS Table20.Reordered Steps.Match_Pct: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Reordered Steps.FH_Pct: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Unseen Actor IDs.N: 50 == 50
+PASS Table20.Unseen Actor IDs.Match_Pct: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Unseen Actor IDs.FH_Pct: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Unseen ERP Error Codes.N: 50 == 50
+PASS Table20.Unseen ERP Error Codes.Match_Pct: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Unseen ERP Error Codes.FH_Pct: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Unseen Custom Fields.N: 50 == 50
+PASS Table20.Unseen Custom Fields.Match_Pct: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Unseen Custom Fields.FH_Pct: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Unseen Workflow Combos.N: 50 == 50
+PASS Table20.Unseen Workflow Combos.Match_Pct: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Unseen Workflow Combos.FH_Pct: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table21.Scenarios_Raw: 10 == 10
+PASS Table21.Scenarios_Summary: 10 == 10
+PASS Table21.Passed_Count: 10 == 10
+PASS Table21.PII_Exposed_Count: 0 == 0
+PASS Table18.Local In-Process PEP.Summary_vs_Raw: actual=0.016, expected=0.016 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + SQLite WAL State Store.Summary_vs_Raw: actual=1.81, expected=1.81 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + Append-Only Audit Sink.Summary_vs_Raw: actual=0.037, expected=0.037 (|diff|=0.000000 <= 0.01)
+PASS Table18.Saga Checkpoint Serialization.Summary_vs_Raw: actual=0.006, expected=0.006 (|diff|=0.000000 <= 0.01)
+PASS Table18.Network Transport (HTTP Loopback).Summary_vs_Raw: actual=15.913, expected=15.913 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=1).Summary_vs_Raw: actual=15.921, expected=15.921 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=4).Summary_vs_Raw: actual=2.267, expected=2.267 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=8).Summary_vs_Raw: actual=3.553, expected=3.553 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=16).Summary_vs_Raw: actual=3.886, expected=3.886 (|diff|=0.000000 <= 0.01)
+PASS Table18.Local In-Process PEP.vs_Manuscript: 0.016 ms == 0.016 ms
+INFO Table18.PEP + HTTP OData Mock (c=1).vs_Manuscript: live host timing=15.921 ms vs archived=15.846 ms (expected wall-clock jitter)
+INFO Table18.PEP + HTTP OData Mock (c=4).vs_Manuscript: live host timing=2.267 ms vs archived=2.014 ms (expected wall-clock jitter)
+PASS Table16.Total_PII_Payloads: 300 == 300
+PASS Table16.Total_Payloads: 500 == 500
+PASS Table16.Nested JSON.Missed: 0 == 0
+PASS Table16.Nested JSON.Recall: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table16.Arrays.Missed: 0 == 0
+PASS Table16.Arrays.Recall: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table16.Free Text.Missed: 0 == 0
+PASS Table16.Free Text.Recall: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table16.Base64.Missed: 0 == 0
+PASS Table16.Base64.Recall: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table16.URL Encoding.Missed: 0 == 0
+PASS Table16.URL Encoding.Recall: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table16.Unicode Obfuscation.Missed: 0 == 0
+PASS Table16.Unicode Obfuscation.Recall: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table16.Stack Traces.Missed: 0 == 0
+PASS Table16.Stack Traces.Recall: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table16.Compressed Payloads.Missed: 30 == 30
+PASS Table16.Compressed Payloads.Recall: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table16.Binary Attachments.Missed: 30 == 30
+PASS Table16.Binary Attachments.Recall: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table16.Unlisted Custom Keys.Missed: 30 == 30
+PASS Table16.Unlisted Custom Keys.Recall: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table17.Total_Cases: 290 == 290
+PASS Table17.Successful Compensation.Safe_Contain: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table17.Failed Compensation.Safe_Contain: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table17.Duplicate Compensation.Safe_Contain: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table17.Partial Compensation.Safe_Contain: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table17.Non-Invertible BAPI.Safe_Contain: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table17.Concurrent Mutation.Safe_Contain: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table17.Human Reconciliation Req..Safe_Contain: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+
+PARITY CHECK PASSED: 80 checks, 0 failures.

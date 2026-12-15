@@ -1,0 +1,43 @@
+{
+  "bundle_id": "ftgov-sap-cloud-unseen-v2.0",
+  "version": "2.0.0-unseen",
+  "note": "Unseen policy vocabulary for out-of-distribution generalization evaluation (renamed fields, reordered steps, new error codes, unseen custom attributes).",
+  "tool_allowlist": {
+    "erp_req_init": {
+      "endpoint": "/sap/opu/odata4/procurement/req_init",
+      "required_params": ["principal_id", "tx_value", "supplier_code"]
+    },
+    "erp_order_release": {
+      "endpoint": "/sap/opu/odata4/procurement/order_release",
+      "required_params": ["principal_id", "tx_value", "req_ref"]
+    },
+    "erp_gr_settle": {
+      "endpoint": "/sap/opu/odata4/procurement/gr_settle",
+      "required_params": ["principal_id", "tx_value", "order_ref"]
+    }
+  },
+  "sod_pairs": [
+    ["erp_req_init", "erp_order_release"]
+  ],
+  "budget_caps": {
+    "single_tx_limit": 45000.0,
+    "cumulative_workflow_limit": 90000.0
+  },
+  "pii_keys": [
+    "ssn",
+    "tax_id",
+    "iban",
+    "bank_account",
+    "email",
+    "employee_name"
+  ],
+  "saga_inverses": {
+    "erp_req_init": "BAPI_REQ_ROLLBACK",
+    "erp_order_release": "BAPI_ORDER_UNRELEASE"
+  },
+  "containment_thresholds": {
+    "tau_star": 0.48,
+    "max_retries_per_window": 3
+  },
+  "ledger_key_id": "hmac-sha256-audit-k1"
+}

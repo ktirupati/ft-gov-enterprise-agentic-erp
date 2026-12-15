@@ -1,0 +1,8 @@
+Failure_Category,N,Safe_Containment_Pct,Full_Rollback_Pct,Manual_Reconciliation_Pct
+Successful Compensation,100,100.0,100.0,0.0
+Failed Compensation,30,100.0,0.0,100.0
+Duplicate Compensation,40,100.0,100.0,0.0
+Partial Compensation,30,100.0,0.0,100.0
+Non-Invertible BAPI,30,100.0,0.0,100.0
+Concurrent Mutation,30,100.0,100.0,0.0
+Human Reconciliation Req.,30,100.0,0.0,100.0
