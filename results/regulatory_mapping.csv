@@ -1,5 +1,5 @@
 Framework,Control Objective,FT-Gov Mechanism,Audit Artifact
 NIST AI RMF,GOVERN and MANAGE runtime risk,Signed bundle B and fail-closed PEP,Bundle hash + REJECTION records
-GDPR Art. 5/25/32,Data minimization and PII protection,Failure-path redaction + SHA-256 commitments,Sanitized logs + commitment store
+"GDPR Art. 5(1)(c), 5(1)(e), 25, 32","Data minimization, storage limitation, protection by design, security of processing",Schema-scoped tool parameters + failure-path redaction + salted SHA-256 commitments in restricted custody,Sanitized logs + commitment store
 ISO/IEC 42001,AI system traceability and oversight,L0-L4 containment + HITL escalation gates,CONTAINMENT_TRANSITION records
 SOX Sec. 404,Segregation of Duties and financial integrity,State-aware SoD verifier + Saga compensator,CHAIN_SEALED cryptographic ledger

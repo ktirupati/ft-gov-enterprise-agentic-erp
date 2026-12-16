@@ -4,4 +4,4 @@ C2,Failure-path PII exposure reduction,100.0%,benchmark_comparison.csv
 C3,SoD and half-commit recovery rate,100.0%,benchmark_comparison.csv
 C4,Benign false-halt rate (Wilson 95% UB),0.0% (UB 1.76%),metrics_summary.json
 C5,Tamper-evident ledger rejection,1440/1440,metrics_summary.json
-C6,Local engine 5-run median overhead,0.095 ms,latency_profile.csv
+C6,Local engine 5-run median overhead,0.019 ms,latency_profile.csv

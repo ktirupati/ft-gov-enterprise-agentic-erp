@@ -5,3 +5,6 @@ A3,All cloud and ERP connectors are mediated behind the PEP gateway,Out-of-band 
 A4,The audit ledger sink is append-only during workflow execution,Post-hoc record deletion may evade detection
 A5,Governance authorities sign only reviewed policy bundles B,FT-Gov faithfully enforces an overbroad policy
 A6,Registered Saga inverse BAPIs are idempotent on retry,Partial-failure rollback may leave residual state
+A7,Canonical SSO/SCIM actor normalization precedes PEP evaluation,Unnormalized federated aliases may evade cross-step SoD checks
+A8,Workflow state S_w uses durable atomic compare-and-swap persistence,Concurrent retries or restarts may race past SoD or budget state
+A9,Enumerated PII schema K_PII(p) covers all regulated payload fields,Unlisted custom fields pass through operational logs unredacted

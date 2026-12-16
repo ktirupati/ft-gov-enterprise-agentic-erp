@@ -1,0 +1,7 @@
+Testbed,Unique_N,Seeds,Split_Protocol,Per_Seed_Eval_N,Pooled_Eval_N,Primary_Estimand_Scope
+Primary Cloud-ERP + Adv.,3600 per seed,5 (11..55),"50% Train (1,800) / 20% Dev (720) / 30% Holdout (1,080)",1080,5400,"5-seed mean +/- SD (Table 5); seed-55 holdout: 864/865 VP, 0/215 FH (Table 13)"
+Independent Generator v2.0,5400,5 (11..55),100% Holdout per seed (independent labels),1080,5400,"Pooled 5,400 trajectories (Table 16); code-decoupled structural oracle"
+Unseen-Policy Suite,300,1 (77),6 slices x 50 trajectories (out-of-distribution),300,300,"Per-slice Policy Match (%) & FH (%) (Table 17)"
+Expanded Sanitizer Suite,500,1 (77),10 categories x (30 PII-pos + 20 benign),500,500,"Overall 210/300 (70.0%); Supported 210/210 (100.0%); 0/200 FR (Table 14)"
+Expanded Saga Failure Suite,290,1 (77),7 failure modes (100+40+5x30),290,290,"Safe Contain 290/290 (100%); Rollback 170/290 (58.6%); Manual 120/290 (41.4%) (Table 15)"
+Mocked Connector Harness,10,1 (fixed),10 controlled OData/BAPI fault scenarios,10,10,"Expected=Observed state & 0 PII exposure across all 10 (Table 18)"

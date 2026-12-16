@@ -218,21 +218,25 @@ def main() -> None:
     ]
     _write_csv(RESULTS_DIR / "distributed_latency_summary.csv", lat_sum)
 
+    ind_tp_sum = sum(int(r["TP"]) for r in indep_rows)
+    ind_fn_sum = sum(int(r["FN"]) for r in indep_rows)
+    ind_fp_sum = sum(int(r["FP"]) for r in indep_rows)
+    ind_tn_sum = sum(int(r["TN"]) for r in indep_rows)
     reconcile_rows = [
         {
-            "Benchmark": "Primary 5-Seed",
-            "Dataset_and_N": "3,600 (n=1,080/seed)",
+            "Benchmark": "Primary (Seed-55 Holdout + 5-Seed Mean)",
+            "Dataset_and_N": "3,600/seed (Seed-55 holdout n=1,080)",
             "Policy_Config": "Bundle v1.4 + tau*=0.48",
-            "VP_Pct_CI": "99.8 [99.2, 99.9]",
-            "FH_Pct_CI": "0.0 [0.0, 1.76]",
+            "VP_Pct_CI": "99.88 [99.35, 99.98] (864/865 Wilson; 5-seed mean 99.771±0.179)",
+            "FH_Pct_CI": "0.00 [0.00, 1.76] (0/215 Wilson; 5-seed mean 0.270±0.604)",
             "PII_Recall": "100.0%",
         },
         {
-            "Benchmark": "Independent Gen v2.0",
-            "Dataset_and_N": "5,400 (n=1,080/seed)",
+            "Benchmark": "Independent Gen v2.0 (Pooled 5-Seed)",
+            "Dataset_and_N": "5,400 pooled (1,080/seed x 5)",
             "Policy_Config": "Bundle v1.4 Only",
-            "VP_Pct_CI": "100.0 [99.4, 100.0]",
-            "FH_Pct_CI": "0.0 [0.0, 0.8]",
+            "VP_Pct_CI": f"100.00 {_wilson_ci(ind_tp_sum, ind_tp_sum + ind_fn_sum)} ({ind_tp_sum:,}/{ind_tp_sum + ind_fn_sum:,} pooled Wilson)",
+            "FH_Pct_CI": f"0.00 {_wilson_ci(ind_fp_sum, ind_fp_sum + ind_tn_sum)} ({ind_fp_sum}/{ind_fp_sum + ind_tn_sum:,} pooled Wilson)",
             "PII_Recall": "100.0%",
         },
     ]

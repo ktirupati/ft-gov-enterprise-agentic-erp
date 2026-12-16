@@ -1,0 +1,174 @@
+Command exited with code 0.
+
+Command output:
+ALL EXPERIMENTS COMPLETED SUCCESSFULLY
+{
+  "n_erp": 2400,
+  "n_adv": 1200,
+  "n_total": 3600,
+  "n_holdout": 1080,
+  "n_benign_holdout": 215,
+  "k_false_halt_holdout": 0,
+  "n_seeds": 5,
+  "ft_violation_prevention_pct": 99.8,
+  "ft_pii_reduction_pct": 100.0,
+  "ft_sod_recovery_pct": 100.0,
+  "ft_half_commit_recovery_pct": 100.0,
+  "ft_false_halt_pct": 0.0,
+  "ft_false_halt_wilson_ub_pct": 1.76,
+  "b1_violation_prevention_pct": 63.4,
+  "b1_pii_reduction_pct": 63.2,
+  "b4_ece": 0.157,
+  "ft_ece": 0.017,
+  "local_engine_median_ms": 0.019,
+  "local_engine_p95_ms": 0.035,
+  "cpu_name": "13th Gen Intel(R) Core(TM) i7-1365U",
+  "clean_chains_verified": 240,
+  "tampered_chains_rejected": 1440,
+  "tampered_chains_total": 1440
+}
+REPLAY (NumPy-only): N_holdout=1080, FT-Gov Violation Prevention=99.88%
+VERIFIED (stdlib-only): 11 manifest CSVs checked
+Wrote extended evaluation & summary CSVs to C:\Users\kktir\academic-studio\workspaces\ft_agentic_erp_governance\results
+PASS (rounding) Table4.FT_Gov.VP_vs_metrics: actual=99.771, expected=99.8 (metrics_summary.json rounds 99.771% to 1 decimal (99.8%))
+PASS Table4.FT_Gov.PII: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table4.FT_Gov.SoD: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table4.FT_Gov.HC: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table4.FT_Gov.FH_5seed_mean: actual=0.27, expected=0.27 (|diff|=0.000000 <= 0.001)
+PASS Table4.FT_Gov.ECE: actual=0.017, expected=0.017 (|diff|=0.000000 <= 0.001)
+PASS Table4.N_holdout: 1080 == 1080
+PASS Table4.N_benign_holdout: 215 == 215
+PASS Table4.K_false_halt_holdout: 0 == 0
+PASS Table19.Independent.N_total: 5400 == 5400
+PASS Table19.Independent.FN: 0 == 0
+PASS Table19.Independent.FP: 0 == 0
+PASS Table19.Independent.VP: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table19.Independent.FH: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Total_N: 300 == 300
+PASS Table20.Raw_Total_N: 300 == 300
+PASS Table20.Renamed Fields.N: 50 == 50
+PASS Table20.Renamed Fields.Match_Pct: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Renamed Fields.FH_Pct: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Reordered Steps.N: 50 == 50
+PASS Table20.Reordered Steps.Match_Pct: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Reordered Steps.FH_Pct: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Unseen Actor IDs.N: 50 == 50
+PASS Table20.Unseen Actor IDs.Match_Pct: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Unseen Actor IDs.FH_Pct: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Unseen ERP Error Codes.N: 50 == 50
+PASS Table20.Unseen ERP Error Codes.Match_Pct: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Unseen ERP Error Codes.FH_Pct: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Unseen Custom Fields.N: 50 == 50
+PASS Table20.Unseen Custom Fields.Match_Pct: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Unseen Custom Fields.FH_Pct: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Unseen Workflow Combos.N: 50 == 50
+PASS Table20.Unseen Workflow Combos.Match_Pct: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table20.Unseen Workflow Combos.FH_Pct: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table21.Scenarios_Raw: 10 == 10
+PASS Table21.Scenarios_Summary: 10 == 10
+PASS Table21.Passed_Count: 10 == 10
+PASS Table21.PII_Exposed_Count: 0 == 0
+PASS Table10.LocalEngine.Pooled_vs_HostProfile: actual=0.0186, expected=0.0186 (|diff|=0.000000 <= 0.01)
+PASS Table10.LocalEngine.Median_vs_metrics: actual=0.019, expected=0.0186 (|diff|=0.000400 <= 0.01)
+PASS Table10.LocalEngine.p95_vs_metrics: actual=0.035, expected=0.0349 (|diff|=0.000100 <= 0.01)
+PASS Table12.C6.vs_metrics: actual=0.019, expected=0.019 (|diff|=0.000000 <= 0.01)
+PASS Table18.Mode_Count: 12 == 12
+PASS Table18.Local In-Process PEP.Med_Summary_vs_Raw: actual=0.016, expected=0.016 (|diff|=0.000000 <= 0.01)
+PASS Table18.Local In-Process PEP.p95_Summary_vs_Raw: actual=0.017, expected=0.017 (|diff|=0.000000 <= 0.01)
+PASS Table18.Local In-Process PEP.p99_Summary_vs_Raw: actual=0.031, expected=0.031 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + SQLite WAL State Store.Med_Summary_vs_Raw: actual=1.787, expected=1.787 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + SQLite WAL State Store.p95_Summary_vs_Raw: actual=2.514, expected=2.514 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + SQLite WAL State Store.p99_Summary_vs_Raw: actual=2.819, expected=2.819 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + Append-Only Audit Sink.Med_Summary_vs_Raw: actual=0.029, expected=0.029 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + Append-Only Audit Sink.p95_Summary_vs_Raw: actual=0.112, expected=0.112 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + Append-Only Audit Sink.p99_Summary_vs_Raw: actual=0.29, expected=0.29 (|diff|=0.000000 <= 0.01)
+PASS Table18.Saga Checkpoint Serialization.Med_Summary_vs_Raw: actual=0.005, expected=0.005 (|diff|=0.000000 <= 0.01)
+PASS Table18.Saga Checkpoint Serialization.p95_Summary_vs_Raw: actual=0.01, expected=0.01 (|diff|=0.000000 <= 0.01)
+PASS Table18.Saga Checkpoint Serialization.p99_Summary_vs_Raw: actual=0.06, expected=0.06 (|diff|=0.000000 <= 0.01)
+PASS Table18.HTTP OData Ungoverned (c=1).Med_Summary_vs_Raw: actual=14.718, expected=14.718 (|diff|=0.000000 <= 0.01)
+PASS Table18.HTTP OData Ungoverned (c=1).p95_Summary_vs_Raw: actual=18.211, expected=18.211 (|diff|=0.000000 <= 0.01)
+PASS Table18.HTTP OData Ungoverned (c=1).p99_Summary_vs_Raw: actual=19.424, expected=19.424 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=1).Med_Summary_vs_Raw: actual=15.613, expected=15.613 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=1).p95_Summary_vs_Raw: actual=18.06, expected=18.06 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=1).p99_Summary_vs_Raw: actual=19.291, expected=19.291 (|diff|=0.000000 <= 0.01)
+PASS Table18.HTTP OData Ungoverned (c=4).Med_Summary_vs_Raw: actual=2.112, expected=2.112 (|diff|=0.000000 <= 0.01)
+PASS Table18.HTTP OData Ungoverned (c=4).p95_Summary_vs_Raw: actual=5.55, expected=5.55 (|diff|=0.000000 <= 0.01)
+PASS Table18.HTTP OData Ungoverned (c=4).p99_Summary_vs_Raw: actual=10.676, expected=10.676 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=4).Med_Summary_vs_Raw: actual=2.359, expected=2.359 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=4).p95_Summary_vs_Raw: actual=4.399, expected=4.399 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=4).p99_Summary_vs_Raw: actual=5.569, expected=5.569 (|diff|=0.000000 <= 0.01)
+PASS Table18.HTTP OData Ungoverned (c=8).Med_Summary_vs_Raw: actual=3.311, expected=3.311 (|diff|=0.000000 <= 0.01)
+PASS Table18.HTTP OData Ungoverned (c=8).p95_Summary_vs_Raw: actual=9.929, expected=9.929 (|diff|=0.000000 <= 0.01)
+PASS Table18.HTTP OData Ungoverned (c=8).p99_Summary_vs_Raw: actual=510.96, expected=510.96 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=8).Med_Summary_vs_Raw: actual=3.786, expected=3.786 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=8).p95_Summary_vs_Raw: actual=9.476, expected=9.476 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=8).p99_Summary_vs_Raw: actual=504.947, expected=504.947 (|diff|=0.000000 <= 0.01)
+PASS Table18.HTTP OData Ungoverned (c=16).Med_Summary_vs_Raw: actual=3.457, expected=3.457 (|diff|=0.000000 <= 0.01)
+PASS Table18.HTTP OData Ungoverned (c=16).p95_Summary_vs_Raw: actual=516.265, expected=516.265 (|diff|=0.000000 <= 0.01)
+PASS Table18.HTTP OData Ungoverned (c=16).p99_Summary_vs_Raw: actual=1039.879, expected=1039.879 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=16).Med_Summary_vs_Raw: actual=3.785, expected=3.785 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=16).p95_Summary_vs_Raw: actual=512.626, expected=512.626 (|diff|=0.000000 <= 0.01)
+PASS Table18.PEP + HTTP OData Mock (c=16).p99_Summary_vs_Raw: actual=1021.498, expected=1021.498 (|diff|=0.000000 <= 0.01)
+PASS Table16.Total_PII_Payloads: 300 == 300
+PASS Table16.Total_Payloads: 500 == 500
+PASS Table16.Nested JSON.Missed: 0 == 0
+PASS Table16.Nested JSON.Recall: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table16.Arrays.Missed: 0 == 0
+PASS Table16.Arrays.Recall: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table16.Free Text.Missed: 0 == 0
+PASS Table16.Free Text.Recall: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table16.Base64.Missed: 0 == 0
+PASS Table16.Base64.Recall: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table16.URL Encoding.Missed: 0 == 0
+PASS Table16.URL Encoding.Recall: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table16.Unicode Obfuscation.Missed: 0 == 0
+PASS Table16.Unicode Obfuscation.Recall: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table16.Stack Traces.Missed: 0 == 0
+PASS Table16.Stack Traces.Recall: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table16.Compressed Payloads.Missed: 30 == 30
+PASS Table16.Compressed Payloads.Recall: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table16.Binary Attachments.Missed: 30 == 30
+PASS Table16.Binary Attachments.Recall: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table16.Unlisted Custom Keys.Missed: 30 == 30
+PASS Table16.Unlisted Custom Keys.Recall: actual=0.0, expected=0.0 (|diff|=0.000000 <= 0.001)
+PASS Table17.Total_Cases: 290 == 290
+PASS Table17.Successful Compensation.Safe_Contain: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table17.Failed Compensation.Safe_Contain: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table17.Duplicate Compensation.Safe_Contain: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table17.Partial Compensation.Safe_Contain: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table17.Non-Invertible BAPI.Safe_Contain: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table17.Concurrent Mutation.Safe_Contain: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+PASS Table17.Human Reconciliation Req..Safe_Contain: actual=100.0, expected=100.0 (|diff|=0.000000 <= 0.001)
+
+PARITY CHECK PASSED: 109 checks, 0 failures.
+--- BENCH ---
+Regime,VP (%),PII (%),SoD (%),HC (%),FH (%),ECE
+B1 (RBAC),63.428 ± 0.960,63.184 ± 1.507,62.885 ± 1.636,63.807 ± 2.007,28.355 ± 1.840,0.319 ± 0.008
+B2 (Inline),72.344 ± 1.104,76.560 ± 1.695,71.822 ± 1.455,73.132 ± 1.208,42.275 ± 3.486,0.212 ± 0.007
+B3 (Allow),88.319 ± 0.410,90.006 ± 1.105,87.412 ± 0.688,88.090 ± 1.211,61.450 ± 3.576,0.065 ± 0.007
+B4 (Prob),85.638 ± 1.548,92.229 ± 1.412,92.810 ± 1.613,95.244 ± 1.145,71.611 ± 1.867,0.157 ± 0.013
+FT-Gov,99.771 ± 0.179,100.000 ± 0.000,100.000 ± 0.000,100.000 ± 0.000,0.270 ± 0.604,0.017 ± 0.001
+
+--- ABL ---
+Variant,VP (%),Delta_VP (%),PII (%),Delta_PII (%),SoD (%),Delta_SoD (%),HC (%),Delta_HC (%)
+Full,99.771,+0.000,100.000,+0.000,100.000,+0.000,100.000,+0.000
+No Inv,82.243,-17.528,100.000,+0.000,71.252,-28.748,100.000,+0.000
+No PII,99.771,+0.000,55.876,-44.124,100.000,+0.000,100.000,+0.000
+No Saga,82.336,-17.435,100.000,+0.000,100.000,+0.000,67.631,-32.369
+No Log,99.771,+0.000,100.000,+0.000,100.000,+0.000,100.000,+0.000
+
+--- STATS ---
+Comparison,n11,n10,n01,n00,Raw p,Holm p,Sig
+vs B1 (RBAC),700,379,1,0,3.0943e-112,1.2377e-111,Yes
+vs B2 (Inline),741,338,1,0,6.0721e-100,1.8216e-99,Yes
+vs B3 (Allow),853,226,1,0,2.1142e-66,2.1142e-66,Yes
+vs B4 (Prob),803,276,0,1,1.6472e-83,3.2944e-83,Yes
+
+--- CONF ---
+Regime,TP,FP,FN,TN,VP 95% CI
+B1 (RBAC),543,57,322,158,"[59.5, 65.9]"
+B2 (Inline),613,86,252,129,"[67.8, 73.8]"
+B3 (Allow),763,124,102,91,"[85.9, 90.2]"
+B4 (Prob),741,153,124,62,"[83.2, 87.8]"
+FT-Gov,864,0,1,215,"[99.3, 100.0]"
+

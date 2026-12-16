@@ -323,25 +323,28 @@ def run_distributed_latency_benchmark(bundle: PolicyBundle) -> List[Dict[str, An
     lock = threading.Lock()
 
     try:
-        # 4a. Network Transport Only (HTTP Loopback, c=1)
-        net_lats: List[float] = []
-        t_wall0 = time.perf_counter()
-        for i in range(120):
-            t0 = time.perf_counter()
-            req_http = urllib.request.Request(
-                url,
-                data=json.dumps({"wf": f"net-{i}", "amount": 1200.0}).encode("utf-8"),
-                headers={"Content-Type": "application/json"},
-                method="POST",
-            )
-            with urllib.request.urlopen(req_http, timeout=5) as resp:
-                _ = resp.read()
-            net_lats.append((time.perf_counter() - t0) * 1000.0)
-        rows.append(_summarize("Network Transport (HTTP Loopback)", 1, net_lats, time.perf_counter() - t_wall0))
-
         for conc in (1, 4, 8, 16):
             conc_ops = 120
-            conc_lats: List[float] = []
+
+            def _one_ungov(idx: int) -> float:
+                t0 = time.perf_counter()
+                req_http = urllib.request.Request(
+                    url,
+                    data=json.dumps({"wf": f"ungov-c{conc}-{idx}", "amount": 1200.0}).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req_http, timeout=5) as resp:
+                    _ = resp.read()
+                return (time.perf_counter() - t0) * 1000.0
+
+            t_wall0 = time.perf_counter()
+            if conc == 1:
+                ungov_lats = [_one_ungov(i) for i in range(conc_ops)]
+            else:
+                with ThreadPoolExecutor(max_workers=conc) as ex:
+                    ungov_lats = list(ex.map(_one_ungov, range(conc_ops)))
+            rows.append(_summarize(f"HTTP OData Ungoverned (c={conc})", conc, ungov_lats, time.perf_counter() - t_wall0))
 
             def _one_call(idx: int) -> float:
                 t0 = time.perf_counter()
@@ -360,8 +363,7 @@ def run_distributed_latency_benchmark(bundle: PolicyBundle) -> List[Dict[str, An
 
             t_wall0 = time.perf_counter()
             if conc == 1:
-                for i in range(conc_ops):
-                    conc_lats.append(_one_call(i))
+                conc_lats = [_one_call(i) for i in range(conc_ops)]
             else:
                 with ThreadPoolExecutor(max_workers=conc) as ex:
                     conc_lats = list(ex.map(_one_call, range(conc_ops)))
