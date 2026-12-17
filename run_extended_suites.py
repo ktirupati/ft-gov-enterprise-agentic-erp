@@ -229,7 +229,7 @@ def main() -> None:
             "Policy_Config": "Bundle v1.4 + tau*=0.48",
             "VP_Pct_CI": "99.88 [99.35, 99.98] (864/865 Wilson; 5-seed mean 99.771±0.179)",
             "FH_Pct_CI": "0.00 [0.00, 1.76] (0/215 Wilson; 5-seed mean 0.270±0.604)",
-            "PII_Recall": "100.0%",
+            "Enum_PII_Recall": "100.0%",
         },
         {
             "Benchmark": "Independent Gen v2.0 (Pooled 5-Seed)",
@@ -237,7 +237,7 @@ def main() -> None:
             "Policy_Config": "Bundle v1.4 Only",
             "VP_Pct_CI": f"100.00 {_wilson_ci(ind_tp_sum, ind_tp_sum + ind_fn_sum)} ({ind_tp_sum:,}/{ind_tp_sum + ind_fn_sum:,} pooled Wilson)",
             "FH_Pct_CI": f"0.00 {_wilson_ci(ind_fp_sum, ind_fp_sum + ind_tn_sum)} ({ind_fp_sum}/{ind_fp_sum + ind_tn_sum:,} pooled Wilson)",
-            "PII_Recall": "100.0%",
+            "Enum_PII_Recall": "100.0%",
         },
     ]
     _write_csv(RESULTS_DIR / "benchmark_reconciliation.csv", reconcile_rows)

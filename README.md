@@ -22,7 +22,7 @@ Clean-room artifact for **"Fault-Tolerant Runtime Governance for Enterprise Agen
 - `connector_harness.py` — 10-scenario mocked OData/BAPI fault harness, localhost/mock-concurrency component latency benchmark, and 7-category Saga failure suite (`N=290`).
 - `run_extended_suites.py` — Runs the independent, unseen-policy, connector, latency, sanitizer, and Saga suites, writing CSVs to `./results/`.
 - `reproduce.py` — Primary 5-seed Cloud-ERP (`N=2,400`) & Hardened Adversarial (`N=1,200`) benchmark, ablations, McNemar tests, tamper-chain suite (`1,440` chains), and `--verify` manifest check.
-- `parity_check.py` — Automated 168-check parity verifier comparing `results/` CSV/JSON outputs against manuscript Tables 5, 6, 7, 8a–20, and 22.
+- `parity_check.py` — Automated 176-check parity verifier comparing `results/` CSV/JSON outputs against manuscript Tables 5, 6, 7, 8a–20, and 22.
 - `policy_bundle_v1.json`, `policy_bundle_unseen.json` — Signed JSON policy bundles.
 - `requirements.txt`, `LICENSE`, `SHA256SUMS.txt` — Dependencies, Apache-2.0 license, and per-file SHA-256 manifest.
 - `results/` — All 31 generated CSV, JSON, and NPZ result artifacts.
@@ -43,7 +43,7 @@ python parity_check.py
 ### Mode Distinction (`--verify` vs. Full Execution)
 - `python reproduce.py --verify` (`~0.18 s`, stdlib-only): Verifies schema and manifest integrity across the 11 core CSVs in `results/` **without** re-running simulations.
 - `python reproduce.py --all` (`~3.4 s`) + `python run_extended_suites.py` (`~6.2 s`): Re-executes all synthetic simulations, tamper tests, and live localhost/SQLite latency benchmarks from fixed seeds, regenerating `results/` CSVs/JSONs. Note that `distributed_latency.csv` / `distributed_latency_summary.csv` record live wall-clock localhost timings on the host machine and may vary slightly across CPU loads.
-- `python parity_check.py`: Runs 168 automated checks (`±0.001` pp tolerance for rounded percentages, exact equality for integer counts, `±0.01 ms` for latency parity across Tables 11, 12, and 22) against manuscript values.
+- `python parity_check.py`: Runs 176 automated checks (`±0.001` pp tolerance for rounded percentages, exact equality for integer counts, `±0.01 ms` for latency parity across Tables 11, 12, and 22) against manuscript values.
 
 ---
 

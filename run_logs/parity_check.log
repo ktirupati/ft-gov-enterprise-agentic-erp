@@ -150,15 +150,23 @@ PASS Table7.RowCount: 4 == 4
 PASS Table7.vs B1 (RBAC).N_Total: 1080 == 1080
 PASS Table7.vs B1 (RBAC).Holm_Sig: True == True
 PASS Table7.vs B1 (RBAC).P_Extreme: True == True
+PASS Table7.vs B1 (RBAC).FT_Marginal: 1079 == 1079
+PASS Table7.vs B1 (RBAC).Base_Marginal: 701 == 701
 PASS Table7.vs B2 (Inline).N_Total: 1080 == 1080
 PASS Table7.vs B2 (Inline).Holm_Sig: True == True
 PASS Table7.vs B2 (Inline).P_Extreme: True == True
+PASS Table7.vs B2 (Inline).FT_Marginal: 1079 == 1079
+PASS Table7.vs B2 (Inline).Base_Marginal: 742 == 742
 PASS Table7.vs B3 (Allow).N_Total: 1080 == 1080
 PASS Table7.vs B3 (Allow).Holm_Sig: True == True
 PASS Table7.vs B3 (Allow).P_Extreme: True == True
+PASS Table7.vs B3 (Allow).FT_Marginal: 1079 == 1079
+PASS Table7.vs B3 (Allow).Base_Marginal: 854 == 854
 PASS Table7.vs B4 (Prob).N_Total: 1080 == 1080
 PASS Table7.vs B4 (Prob).Holm_Sig: True == True
 PASS Table7.vs B4 (Prob).P_Extreme: True == True
+PASS Table7.vs B4 (Prob).FT_Marginal: 1079 == 1079
+PASS Table7.vs B4 (Prob).Base_Marginal: 803 == 803
 PASS Audit.CleanChains: 240 == 240
 PASS Audit.TamperedRejected: 1440 == 1440
 PASS Audit.TamperedTotal: 1440 == 1440
@@ -170,4 +178,4 @@ PASS Table22.C4.ArtifactExists: True == True
 PASS Table22.C5.ArtifactExists: True == True
 PASS Table22.C6.ArtifactExists: True == True
 
-PARITY CHECK PASSED: 168 checks, 0 failures.
+PARITY CHECK PASSED: 176 checks, 0 failures.

@@ -223,10 +223,16 @@ def main() -> int:
 
     t7 = _load_csv("statistical_tests.csv")
     _check_eq("Table7.RowCount", len(t7), 4, failures, notes)
+    t13_by_reg = {r["Regime"]: r for r in t13}
+    ft_correct = int(t13_ft["TP"]) + int(t13_ft["TN"])
     for r in t7:
         _check_eq(f"Table7.{r['Comparison']}.N_Total", int(r["n11"]) + int(r["n10"]) + int(r["n01"]) + int(r["n00"]), 1080, failures, notes)
         _check_eq(f"Table7.{r['Comparison']}.Holm_Sig", r["Sig"] == "Yes" and float(r["Holm p"]) < 0.001, True, failures, notes)
         _check_eq(f"Table7.{r['Comparison']}.P_Extreme", float(r["Raw p"]) < 1e-60 and float(r["Holm p"]) < 1e-60, True, failures, notes)
+        _check_eq(f"Table7.{r['Comparison']}.FT_Marginal", int(r["n11"]) + int(r["n10"]), ft_correct, failures, notes)
+        base_name = r["Comparison"].replace("vs ", "")
+        base_correct = int(t13_by_reg[base_name]["TP"]) + int(t13_by_reg[base_name]["TN"])
+        _check_eq(f"Table7.{r['Comparison']}.Base_Marginal", int(r["n11"]) + int(r["n01"]), base_correct, failures, notes)
 
     # 10. Audit-chain counts & Table 22 artifact_claim_map existence
     _check_eq("Audit.CleanChains", int(metrics["clean_chains_verified"]), 240, failures, notes)
